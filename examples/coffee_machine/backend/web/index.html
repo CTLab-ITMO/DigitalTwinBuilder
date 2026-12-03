@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffee Brewer Simulator</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1>Coffee Brewer <span id="state-badge" class="badge">—</span></h1>
+
+  <section class="controls">
+    <button id="btn-espresso" class="btn">Espresso</button>
+    <button id="btn-americano" class="btn">Americano</button>
+    <button id="btn-stop" class="btn btn-danger">Stop</button>
+    <label class="slider">
+      Espresso volume
+      <input id="slider-espresso" type="range" min="10" max="60" value="30" step="5">
+      <span id="val-espresso">30 ml</span>
+    </label>
+    <label class="slider">
+      Americano total
+      <input id="slider-americano" type="range" min="100" max="300" value="200" step="10">
+      <span id="val-americano">200 ml</span>
+    </label>
+  </section>
+
+  <section class="controls anomalies">
+    <span class="controls-label">Inject anomaly</span>
+    <button class="btn btn-anomaly" data-anomaly="boiler_overheat">Boiler overheat</button>
+    <button class="btn btn-anomaly" data-anomaly="pressure_spike">Pressure spike</button>
+    <button class="btn btn-anomaly" data-anomaly="flow_spike">Flow sensor fault</button>
+    <button class="btn btn-anomaly" data-anomaly="dispensed_spike">Volume sensor fault</button>
+    <button class="btn btn-anomaly btn-spill" data-anomaly="overfill">Overfill (spill)</button>
+    <button class="btn btn-anomaly" data-anomaly="red_cup">Red cup</button>
+    <button id="btn-anomaly-clear" class="btn btn-clear">Clear</button>
+    <span id="anomaly-status" class="anomaly-status">no injected anomaly</span>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <h2>Live video</h2>
+      <video id="player" muted autoplay playsinline></video>
+      <p id="video-status" class="hint">waiting for stream…</p>
+    </div>
+
+    <div class="panel">
+      <h2>Sensors</h2>
+      <div class="gauge" id="gauge-temp">
+        <div class="gauge-label">Boiler <span class="value">—</span></div>
+        <div class="bar"><div class="fill"></div></div>
+      </div>
+      <div class="gauge" id="gauge-pressure">
+        <div class="gauge-label">Pump pressure <span class="value">—</span></div>
+        <div class="bar"><div class="fill"></div></div>
+      </div>
+      <div class="gauge" id="gauge-tank">
+        <div class="gauge-label">Water tank <span class="value">—</span></div>
+        <div class="bar"><div class="fill"></div></div>
+      </div>
+      <div class="gauge" id="gauge-coffee">
+        <div class="gauge-label">Coffee in cup <span class="value">—</span></div>
+        <div class="bar"><div class="fill"></div></div>
+      </div>
+      <div class="gauge" id="gauge-flow">
+        <div class="gauge-label">Flow rate <span class="value">—</span></div>
+        <div class="bar"><div class="fill"></div></div>
+      </div>
+      <div id="error-msg" class="error hidden"></div>
+    </div>
+  </section>
+</main>
+<script src="/hls.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

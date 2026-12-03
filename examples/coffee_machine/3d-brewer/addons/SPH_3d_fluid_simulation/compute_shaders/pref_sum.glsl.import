@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://bdlv45ond6lby"
+path="res://.godot/imported/pref_sum.glsl-134ccf233b567089310f86543d293d6c.res"
+
+[deps]
+
+source_file="res://addons/SPH_3d_fluid_simulation/compute_shaders/pref_sum.glsl"
+dest_files=["res://.godot/imported/pref_sum.glsl-134ccf233b567089310f86543d293d6c.res"]
+
+[params]
+

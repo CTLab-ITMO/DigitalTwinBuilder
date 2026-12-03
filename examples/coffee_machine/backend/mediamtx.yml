@@ -1,0 +1,26 @@
+# MediaMTX configuration for the coffee-brewer demo.
+# RTMP publisher (ffmpeg) -> live/brewer -> HLS (:8888) + RTSP (:8554) + WebRTC (:8889).
+logLevel: info
+
+rtsp: yes
+rtspAddress: :8554
+
+rtmp: yes
+rtmpAddress: :1935
+
+hls: yes
+hlsAddress: :8888
+# Segments are ephemeral; keep them on tmpfs. Writing them under the project
+# puts them on the NTFS3 volume, where a kernel BUG in ntfs_file_write_iter
+# (fs/iomap/buffered-io.c) kills the writing thread mid-write and wedges the
+# whole MediaMTX path manager, stalling the stream indefinitely.
+hlsDirectory: /tmp/coffe-brewer-hls
+
+webrtc: yes
+webrtcAddress: :8889
+
+api: yes
+apiAddress: 127.0.0.1:9997
+
+paths:
+  live/brewer: {}

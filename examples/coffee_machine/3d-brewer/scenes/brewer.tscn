@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://03pquc7qqouc"]
+
+[ext_resource type="PackedScene" uid="uid://dsdsh0oxe08ge" path="res://resources/brewer/source/Void Frame Studio - Coffee Machine1.glb" id="1"]
+[ext_resource type="Script" uid="uid://cr2o4e7t8hfol" path="res://scripts/brewer.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://cjb2v284ide3e" path="res://resources/cup.glb" id="3_bjuxf"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+ambient_light_source = 3
+ambient_light_energy = 0.35
+tonemap_mode = 2
+
+[sub_resource type="CylinderMesh" id="mesh_water"]
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.2
+radial_segments = 32
+
+[sub_resource type="StandardMaterial3D" id="mat_water"]
+transparency = 1
+albedo_color = Color(0.23, 0.56, 0.83, 0.5)
+roughness = 0.1
+
+[sub_resource type="SphereMesh" id="mesh_led"]
+radius = 0.008
+height = 0.016
+radial_segments = 12
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="mat_led_orange"]
+emission_enabled = true
+emission = Color(1, 0.55, 0.1, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="StandardMaterial3D" id="mat_led_green"]
+emission_enabled = true
+emission = Color(0.3, 0.9, 0.3, 1)
+emission_energy_multiplier = 0.0
+
+[sub_resource type="StandardMaterial3D" id="mat_led_blue"]
+emission_enabled = true
+emission = Color(0.3, 0.5, 1, 1)
+emission_energy_multiplier = 0.0
+
+[node name="Brewer" type="Node3D" unique_id=169429238]
+script = ExtResource("2")
+
+[node name="CoffeeMachine" parent="." unique_id=751318291 instance=ExtResource("1")]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CoffeeMachine" unique_id=491709915]
+transform = Transform3D(1, 0, 0, 0, 0.17430538, 0, 0, 0, 1, -0.061888576, 1.3193494, 0.73366284)
+size = Vector3(2.3085938, 1, 1)
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=710256214]
+transform = Transform3D(0.8878618, -0.004298152, -0.46009028, 0.20941624, 0.89415425, 0.39576894, 0.40969065, -0.44773847, 0.79478544, 0.1976794, 5.744937, 4.858241)
+light_energy = 1.3
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=123226489]
+environment = SubResource("env")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1419454174]
+transform = Transform3D(0.23590991, 0.8646968, -0.44344774, -0.012020614, 0.4588893, 0.8884121, 0.97170055, -0.20425472, 0.11865072, -0.5969312, 2.721098, 0.95641017)
+current = true
+fov = 50.0
+
+[node name="TankRoot" type="Node3D" parent="." unique_id=1941214497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 2.4, -0.3)
+
+[node name="WaterColumn" type="MeshInstance3D" parent="TankRoot" unique_id=471684830]
+transform = Transform3D(1, 0, 0, 0, 0.001, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("mesh_water")
+surface_material_override/0 = SubResource("mat_water")
+
+[node name="LEDs" type="Node3D" parent="." unique_id=2142713467]
+
+[node name="LedHeating" type="MeshInstance3D" parent="LEDs" unique_id=1786304529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 2.3, 0.45)
+mesh = SubResource("mesh_led")
+surface_material_override/0 = SubResource("mat_led_orange")
+
+[node name="LedReady" type="MeshInstance3D" parent="LEDs" unique_id=112095618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 2.3, 0.45)
+mesh = SubResource("mesh_led")
+surface_material_override/0 = SubResource("mat_led_green")
+
+[node name="LedPump" type="MeshInstance3D" parent="LEDs" unique_id=526746172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, 2.3, 0.45)
+mesh = SubResource("mesh_led")
+surface_material_override/0 = SubResource("mat_led_blue")
+
+[node name="Cup" parent="." unique_id=1803912712 instance=ExtResource("3_bjuxf")]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, -0.07121557, 1.7543969, 0.85152435)
+
+[node name="InnerCupCylinder" type="CSGCylinder3D" parent="Cup" unique_id=1590947909]
+transform = Transform3D(0.14285715, 0, 0, 0, 0.14285715, 0, 0, 0, 0.14285715, -0.000103925355, 0.0019703805, 0.0006064847)
+visible = false
+radius = 0.27
+height = 0.67
+sides = 30
+
+[node name="Spout" type="Marker3D" parent="." unique_id=2065942474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 2.2265635, 0.85)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=478357187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13195133, 5.0360365, 0.7901499)
