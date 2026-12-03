@@ -1,0 +1,461 @@
+{
+  "version_id": "coffee-demo-version",
+  "bundle": {
+    "factory": {
+      "factory_id": "factory-1",
+      "name": "factory-1"
+    },
+    "production_type": "демонстрационное производство напитков",
+    "goals": null,
+    "data_sources": null,
+    "update_frequency": null,
+    "units": {},
+    "additional_info": "{\"volume_espresso_ml\": 30, \"volume_americano_ml\": 200, \"cup_capacity_ml\": 150, \"boiler_thermal_constant_s\": 30, \"ready_temperature_c\": 92, \"boiler_power_kw\": 1.4, \"pump_nominal_pressure_bar\": 9, \"water_tank_capacity_ml\": 1500, \"machine_state_codes\": {\"0\": \"IDLE\", \"1\": \"HEATING\", \"2\": \"READY\", \"3\": \"BREWING_ESPRESSO\", \"4\": \"BREWING_AMERICANO\", \"5\": \"STEAMING\", \"6\": \"ERROR\"}}",
+    "lines": [
+      {
+        "line_id": "L1",
+        "topology": "serial",
+        "inter_arrival_time_s": 60.0,
+        "defects_rate": 0.02,
+        "des_warmup_s": 1800.0,
+        "des_window_s": 28800.0,
+        "des_replications": 5.0,
+        "calendar": null
+      }
+    ],
+    "stations": [
+      {
+        "line_id": "L1",
+        "station_id": "ST-01-01",
+        "processing_time_s": 45.0,
+        "availability_pct": 99.0,
+        "mttr_s": 300.0,
+        "power_working_kw": 1.4,
+        "power_idle_kw": 0.35,
+        "scrap_rate": 0.0,
+        "rework_rate": 0.0,
+        "rework_to": null,
+        "group_id": null
+      }
+    ],
+    "buffers": [
+      {
+        "line_id": "L1",
+        "buffer_id": "B-01",
+        "capacity": 4.0,
+        "before_id": null,
+        "after_id": "ST-01-01"
+      }
+    ],
+    "machines": [
+      {
+        "machine_id": "M-01",
+        "line_id": "L1",
+        "station_id": "ST-01-01",
+        "name": "Кофемашина",
+        "machine_type": "Кофемашина",
+        "power_kw": 1.4
+      }
+    ],
+    "sensors": [
+      {
+        "sensor_id": "SEN-01-01",
+        "machine_id": "M-01",
+        "name": "температура бойлера",
+        "sensor_type": "temperature",
+        "unit": "C",
+        "ip": "192.168.1.209",
+        "port": 1502,
+        "unit_id": 1,
+        "register": "0",
+        "register_type": "input",
+        "data_type": "uint16",
+        "scale": 0.1,
+        "warning": 100.0,
+        "alarm": 120.0,
+        "protocol": "modbus_tcp",
+        "address": {}
+      },
+      {
+        "sensor_id": "SEN-01-02",
+        "machine_id": "M-01",
+        "name": "давление помпы",
+        "sensor_type": "pressure",
+        "unit": "bar",
+        "ip": "192.168.1.209",
+        "port": 1502,
+        "unit_id": 1,
+        "register": "1",
+        "register_type": "input",
+        "data_type": "uint16",
+        "scale": 0.01,
+        "warning": 9.0,
+        "alarm": 9.5,
+        "protocol": "modbus_tcp",
+        "address": {}
+      },
+      {
+        "sensor_id": "SEN-01-03",
+        "machine_id": "M-01",
+        "name": "уровень воды в баке",
+        "sensor_type": "level",
+        "unit": "доля от 1500 мл",
+        "ip": "192.168.1.209",
+        "port": 1502,
+        "unit_id": 1,
+        "register": "2",
+        "register_type": "input",
+        "data_type": "uint16",
+        "scale": 0.001,
+        "warning": 0.2,
+        "alarm": 0.05,
+        "protocol": "modbus_tcp",
+        "address": {}
+      },
+      {
+        "sensor_id": "SEN-01-04",
+        "machine_id": "M-01",
+        "name": "уровень в чашке",
+        "sensor_type": "level",
+        "unit": "доля от 150 мл",
+        "ip": "192.168.1.209",
+        "port": 1502,
+        "unit_id": 1,
+        "register": "3",
+        "register_type": "input",
+        "data_type": "uint16",
+        "scale": 0.001,
+        "warning": null,
+        "alarm": null,
+        "protocol": "modbus_tcp",
+        "address": {}
+      },
+      {
+        "sensor_id": "SEN-01-05",
+        "machine_id": "M-01",
+        "name": "расход",
+        "sensor_type": "flow",
+        "unit": "мл/с",
+        "ip": "192.168.1.209",
+        "port": 1502,
+        "unit_id": 1,
+        "register": "4",
+        "register_type": "input",
+        "data_type": "uint16",
+        "scale": 0.1,
+        "warning": null,
+        "alarm": null,
+        "protocol": "modbus_tcp",
+        "address": {}
+      },
+      {
+        "sensor_id": "SEN-01-06",
+        "machine_id": "M-01",
+        "name": "объём налито",
+        "sensor_type": "volume",
+        "unit": "мл",
+        "ip": "192.168.1.209",
+        "port": 1502,
+        "unit_id": 1,
+        "register": "5",
+        "register_type": "input",
+        "data_type": "uint16",
+        "scale": 0.1,
+        "warning": null,
+        "alarm": null,
+        "protocol": "modbus_tcp",
+        "address": {}
+      },
+      {
+        "sensor_id": "SEN-01-07",
+        "machine_id": "M-01",
+        "name": "код состояния",
+        "sensor_type": "status",
+        "unit": "код",
+        "ip": "192.168.1.209",
+        "port": 1502,
+        "unit_id": 1,
+        "register": "6",
+        "register_type": "input",
+        "data_type": "uint16",
+        "scale": 1.0,
+        "warning": null,
+        "alarm": null,
+        "protocol": "modbus_tcp",
+        "address": {
+          "state_map": {
+            "0": "idle",
+            "1": "idle",
+            "2": "idle",
+            "3": "working",
+            "4": "working",
+            "5": "working",
+            "6": "down"
+          }
+        }
+      },
+      {
+        "sensor_id": "SEN-01-08",
+        "machine_id": "M-01",
+        "name": "заданный объём",
+        "sensor_type": "volume",
+        "unit": "мл",
+        "ip": "192.168.1.209",
+        "port": 1502,
+        "unit_id": 1,
+        "register": "7",
+        "register_type": "input",
+        "data_type": "uint16",
+        "scale": 0.1,
+        "warning": null,
+        "alarm": null,
+        "protocol": "modbus_tcp",
+        "address": {}
+      },
+      {
+        "sensor_id": "SEN-01-09",
+        "machine_id": "M-01",
+        "name": "heating_led",
+        "sensor_type": "discrete",
+        "unit": "LED",
+        "ip": "192.168.1.209",
+        "port": 1502,
+        "unit_id": 1,
+        "register": "0",
+        "register_type": "coil",
+        "data_type": "bool",
+        "scale": 1.0,
+        "warning": null,
+        "alarm": null,
+        "protocol": "modbus_tcp",
+        "address": {}
+      },
+      {
+        "sensor_id": "SEN-01-10",
+        "machine_id": "M-01",
+        "name": "ready_led",
+        "sensor_type": "discrete",
+        "unit": "LED",
+        "ip": "192.168.1.209",
+        "port": 1502,
+        "unit_id": 1,
+        "register": "1",
+        "register_type": "coil",
+        "data_type": "bool",
+        "scale": 1.0,
+        "warning": null,
+        "alarm": null,
+        "protocol": "modbus_tcp",
+        "address": {}
+      },
+      {
+        "sensor_id": "SEN-01-11",
+        "machine_id": "M-01",
+        "name": "pump_active",
+        "sensor_type": "discrete",
+        "unit": "состояние помпы",
+        "ip": "192.168.1.209",
+        "port": 1502,
+        "unit_id": 1,
+        "register": "2",
+        "register_type": "coil",
+        "data_type": "bool",
+        "scale": 1.0,
+        "warning": null,
+        "alarm": null,
+        "protocol": "modbus_tcp",
+        "address": {}
+      },
+      {
+        "sensor_id": "SEN-01-12",
+        "machine_id": "M-01",
+        "name": "steam_led",
+        "sensor_type": "discrete",
+        "unit": "LED",
+        "ip": "192.168.1.209",
+        "port": 1502,
+        "unit_id": 1,
+        "register": "3",
+        "register_type": "coil",
+        "data_type": "bool",
+        "scale": 1.0,
+        "warning": null,
+        "alarm": null,
+        "protocol": "modbus_tcp",
+        "address": {}
+      },
+      {
+        "sensor_id": "SEN-01-13",
+        "machine_id": "M-01",
+        "name": "fault",
+        "sensor_type": "discrete",
+        "unit": "состояние",
+        "ip": "192.168.1.209",
+        "port": 1502,
+        "unit_id": 1,
+        "register": "4",
+        "register_type": "coil",
+        "data_type": "bool",
+        "scale": 1.0,
+        "warning": null,
+        "alarm": null,
+        "protocol": "modbus_tcp",
+        "address": {}
+      }
+    ],
+    "cameras": [
+      {
+        "camera_id": "CAM-01",
+        "line_id": "L1",
+        "name": "Камера рабочей зоны",
+        "category": "brewing_area",
+        "ip": "192.168.1.209",
+        "port": 8554,
+        "stream_path": "live/brewer"
+      }
+    ],
+    "processes": [
+      {
+        "name": "производство эспрессо и американо",
+        "description": "одна автоматическая кофемашина варит эспрессо и американо по заказу"
+      }
+    ],
+    "critical_parameters": [
+      {
+        "parameter": "давление помпы",
+        "unit": "бар",
+        "warning": 9.0,
+        "alarm": 9.5
+      },
+      {
+        "parameter": "температура бойлера",
+        "unit": "градусы Цельсия",
+        "warning": 100.0,
+        "alarm": 120.0
+      },
+      {
+        "parameter": "уровень воды",
+        "unit": "доля от 1500 мл",
+        "warning": 0.2,
+        "alarm": 0.05
+      }
+    ],
+    "line": {
+      "line_id": "L1",
+      "topology": "serial",
+      "inter_arrival_time_s": 60.0,
+      "defects_rate": 0.02,
+      "des_warmup_s": 1800.0,
+      "des_window_s": 28800.0,
+      "des_replications": 5.0,
+      "calendar": null,
+      "source": {
+        "inter_arrival_time_s": 60.0
+      },
+      "stations": [
+        {
+          "line_id": "L1",
+          "station_id": "ST-01-01",
+          "processing_time_s": 45.0,
+          "availability_pct": 99.0,
+          "mttr_s": 300.0,
+          "power_working_kw": 1.4,
+          "power_idle_kw": 0.35,
+          "scrap_rate": 0.0,
+          "rework_rate": 0.0,
+          "rework_to": null,
+          "group_id": null,
+          "id": "ST-01-01"
+        }
+      ],
+      "buffers": [
+        {
+          "line_id": "L1",
+          "buffer_id": "B-01",
+          "capacity": 4.0,
+          "before_id": null,
+          "after_id": "ST-01-01",
+          "id": "B-01",
+          "before": null,
+          "after": "ST-01-01"
+        }
+      ],
+      "defects": {
+        "rate": 0.02
+      }
+    },
+    "line_id": "L1",
+    "des_horizon": {
+      "warmup_s": 1800.0,
+      "window_s": 28800.0,
+      "replications": 5.0
+    },
+    "equipment": [
+      "Кофемашина"
+    ]
+  },
+  "summary": {
+    "counts": {
+      "lines": 1,
+      "buffers": 1,
+      "cameras": 1,
+      "sensors": 13,
+      "machines": 1,
+      "stations": 1,
+      "processes": 1,
+      "critical_parameters": 3
+    },
+    "global": {
+      "equipment": [
+        "Кофемашина"
+      ],
+      "processes": [
+        {
+          "name": "производство эспрессо и американо",
+          "description": "одна автоматическая кофемашина варит эспрессо и американо по заказу"
+        }
+      ],
+      "additional_info": {
+        "boiler_power_kw": 1.4,
+        "cup_capacity_ml": 150,
+        "volume_espresso_ml": 30,
+        "machine_state_codes": {
+          "0": "IDLE",
+          "1": "HEATING",
+          "2": "READY",
+          "3": "BREWING_ESPRESSO",
+          "4": "BREWING_AMERICANO",
+          "5": "STEAMING",
+          "6": "ERROR"
+        },
+        "ready_temperature_c": 92,
+        "volume_americano_ml": 200,
+        "water_tank_capacity_ml": 1500,
+        "boiler_thermal_constant_s": 30,
+        "pump_nominal_pressure_bar": 9
+      },
+      "production_type": "демонстрационное производство напитков",
+      "critical_parameters": [
+        {
+          "unit": "градусы Цельсия",
+          "alarm": 120,
+          "warning": 100,
+          "parameter": "температура бойлера"
+        },
+        {
+          "unit": "доля от 1500 мл",
+          "alarm": 0.05,
+          "warning": 0.2,
+          "parameter": "уровень воды"
+        },
+        {
+          "unit": "бар",
+          "alarm": 9.5,
+          "warning": 9.0,
+          "parameter": "давление помпы"
+        }
+      ]
+    },
+    "factory": {}
+  }
+}

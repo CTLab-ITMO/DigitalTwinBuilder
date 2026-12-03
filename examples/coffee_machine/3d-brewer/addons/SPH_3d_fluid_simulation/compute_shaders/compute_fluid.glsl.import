@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://b5tc0g7udg6ji"
+path="res://.godot/imported/compute_fluid.glsl-ec8744b6266c2d876034943076df9662.res"
+
+[deps]
+
+source_file="res://addons/SPH_3d_fluid_simulation/compute_shaders/compute_fluid.glsl"
+dest_files=["res://.godot/imported/compute_fluid.glsl-ec8744b6266c2d876034943076df9662.res"]
+
+[params]
+
